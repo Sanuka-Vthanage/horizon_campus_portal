@@ -5,6 +5,9 @@ from .rag import query_similar
 from .router import classify_intent
 
 
+MAX_REVISIONS = 1
+
+
 class AgentState(TypedDict):
     query: str
     completed_courses: List[str]
@@ -14,6 +17,7 @@ class AgentState(TypedDict):
     feedback: str
     approved: bool
     response: str
+    revision_count: int
 
 
 def retrieve_node(state: AgentState) -> dict:
@@ -77,8 +81,9 @@ If this is a revision based on evaluator feedback, address each issue raised."""
 
 
 def advisor_node(state: AgentState) -> dict:
-    llm = get_openrouter_llm()
+    llm = get_groq_llm()
     feedback = state.get("feedback", "None")
+    rev_count = state.get("revision_count", 0)
     prompt = ADVISOR_PROMPT.format(
         query=state["query"],
         completed_courses=", ".join(state["completed_courses"]) if state["completed_courses"] else "None specified",
@@ -86,7 +91,7 @@ def advisor_node(state: AgentState) -> dict:
         feedback=feedback
     )
     response = llm.invoke(prompt)
-    return {"draft": response.content}
+    return {"draft": response.content, "revision_count": rev_count + (1 if feedback != "None" else 0)}
 
 
 EVALUATOR_PROMPT = """You are the Prerequisite and Rule Evaluator Agent for Horizon Campus.
@@ -132,6 +137,8 @@ def evaluator_node(state: AgentState) -> dict:
 
 def route_after_evaluator(state: AgentState) -> str:
     if state["approved"]:
+        return "approved"
+    if state.get("revision_count", 0) >= MAX_REVISIONS:
         return "approved"
     return "rejected"
 

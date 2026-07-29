@@ -45,7 +45,7 @@ def get_rules_vector_store():
     return _rules_vector_store
 
 
-def query_similar(query, k=4):
+def query_similar(query, k=2):
     try:
         handbook_results = get_handbook_vector_store().similarity_search(query, k=k)
         rules_results = get_rules_vector_store().similarity_search(query, k=k)

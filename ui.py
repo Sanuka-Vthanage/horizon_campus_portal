@@ -6,6 +6,7 @@ for key in st.secrets:
 
 from app.agents import build_agent_graph, AgentState
 from app.db import ping, test_connection
+from app.rag import get_embeddings
 
 st.set_page_config(
     page_title="Horizon Campus Academic Advisor",
@@ -30,6 +31,12 @@ if not ok:
                 st.info(f"  {entry['label']}: {entry.get('detail', '')}")
     st.stop()
 
+@st.cache_resource
+def load_embeddings():
+    return get_embeddings()
+
+load_embeddings()
+
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
@@ -50,7 +57,8 @@ def run_agent(query: str, completed_courses: list[str]) -> dict:
         draft="",
         feedback="",
         approved=False,
-        response=""
+        response="",
+        revision_count=0
     )
     result = st.session_state.graph.invoke(initial_state)
     return result
