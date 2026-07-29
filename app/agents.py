@@ -132,7 +132,7 @@ def evaluator_node(state: AgentState) -> dict:
     content = response.content.strip()
     if "APPROVED" in content and "REJECTED" not in content:
         return {"approved": True, "response": state["draft"]}
-    return {"approved": False, "feedback": content}
+    return {"approved": False, "feedback": content, "response": state["draft"]}
 
 
 def route_after_evaluator(state: AgentState) -> str:
