@@ -1,0 +1,399 @@
+{
+  "faculties": [
+    { "_id": 1, "name": "Faculty of Information Technology", "dean": "Dr. Aruni Silva", "code": "IT" },
+    { "_id": 2, "name": "Faculty of Management", "dean": "Prof. Gamini Perera", "code": "MGT" },
+    { "_id": 3, "name": "Faculty of Science", "dean": "Dr. Kamal Wickramasinghe", "code": "SCI" },
+    { "_id": 4, "name": "Faculty of Engineering", "dean": "Dr. Nimal Fernando", "code": "ENG" }
+  ],
+
+  "programs": [
+    { "_id": 101, "code": "BSc-CS", "name": "BSc (Hons) in Computer Science", "faculty_id": 1, "total_credits": 120, "duration_years": 4 },
+    { "_id": 102, "code": "BSc-IT", "name": "BSc (Hons) in Information Technology", "faculty_id": 1, "total_credits": 120, "duration_years": 4 },
+    { "_id": 103, "code": "BSc-DS", "name": "BSc (Hons) in Data Science", "faculty_id": 1, "total_credits": 120, "duration_years": 4 },
+    { "_id": 104, "code": "BBA", "name": "Bachelor of Business Administration", "faculty_id": 2, "total_credits": 90, "duration_years": 3 },
+    { "_id": 105, "code": "BSc-AM", "name": "BSc (Hons) in Applied Mathematics", "faculty_id": 3, "total_credits": 120, "duration_years": 4 },
+    { "_id": 106, "code": "BEng-SE", "name": "BEng (Hons) in Software Engineering", "faculty_id": 4, "total_credits": 120, "duration_years": 4 }
+  ],
+
+  "courses": [
+    { "_id": 1, "code": "CS1010", "name": "Data Structures and Algorithms", "program_id": 101, "credits": 4, "semester": 1, "prerequisites": [], "description": "Fundamental data structures including arrays, linked lists, stacks, queues, trees, and graphs. Algorithm analysis and sorting techniques." },
+    { "_id": 2, "code": "CS1020", "name": "Database Management Systems", "program_id": 101, "credits": 4, "semester": 1, "prerequisites": [], "description": "Relational database design, SQL, normalization, transaction management, and introductory NoSQL concepts." },
+    { "_id": 3, "code": "CS1030", "name": "Object-Oriented Programming", "program_id": 101, "credits": 4, "semester": 1, "prerequisites": [], "description": "OOP concepts using Java: classes, inheritance, polymorphism, interfaces, exception handling, and file I/O." },
+    { "_id": 4, "code": "CS1040", "name": "Mathematics for Computing", "program_id": 101, "credits": 4, "semester": 1, "prerequisites": [], "description": "Discrete mathematics, logic, set theory, combinatorics, graph theory, and probability for computing applications." },
+    { "_id": 5, "code": "CS2010", "name": "Advanced Data Structures", "program_id": 101, "credits": 4, "semester": 2, "prerequisites": ["CS1010"], "description": "Advanced trees (AVL, Red-Black, B-Trees), hash tables, heaps, graph algorithms (Dijkstra, MST), and advanced sorting." },
+    { "_id": 6, "code": "CS2020", "name": "Operating Systems", "program_id": 101, "credits": 4, "semester": 2, "prerequisites": ["CS1030", "CS1040"], "description": "Process management, memory management, file systems, scheduling algorithms, synchronization, and deadlock handling." },
+    { "_id": 7, "code": "CS2030", "name": "Software Engineering", "program_id": 101, "credits": 4, "semester": 2, "prerequisites": ["CS1030"], "description": "Software development lifecycle, requirements engineering, design patterns, testing, and project management methodologies." },
+    { "_id": 8, "code": "CS2040", "name": "Computer Architecture", "program_id": 101, "credits": 4, "semester": 2, "prerequisites": ["CS1040"], "description": "Digital logic, processor architecture, memory hierarchy, pipelining, and assembly language programming." },
+    { "_id": 9, "code": "CS3010", "name": "Machine Learning", "program_id": 101, "credits": 4, "semester": 3, "prerequisites": ["CS2010", "CS1040"], "description": "Supervised and unsupervised learning, regression, classification, neural networks, SVM, and model evaluation." },
+    { "_id": 10, "code": "CS3020", "name": "Computer Networks", "program_id": 101, "credits": 4, "semester": 3, "prerequisites": ["CS2020"], "description": "Network architecture, TCP/IP, routing protocols, network security, and application layer protocols." },
+    { "_id": 11, "code": "CS3030", "name": "Artificial Intelligence", "program_id": 101, "credits": 4, "semester": 3, "prerequisites": ["CS2010"], "description": "Search algorithms, knowledge representation, reasoning under uncertainty, NLP fundamentals, and AI ethics." },
+    { "_id": 12, "code": "CS3040", "name": "Human-Computer Interaction", "program_id": 101, "credits": 4, "semester": 3, "prerequisites": ["CS2030"], "description": "User-centered design, usability testing, interaction paradigms, accessibility, and prototyping methods." },
+    { "_id": 13, "code": "CS4010", "name": "Final Year Project", "program_id": 101, "credits": 8, "semester": 4, "prerequisites": ["CS2030"], "description": "Individual capstone project applying computing knowledge to solve a real-world problem under faculty supervision." },
+    { "_id": 14, "code": "CS4020", "name": "Professional Practice and Ethics", "program_id": 101, "credits": 4, "semester": 4, "prerequisites": ["CS2030"], "description": "Professional ethics, intellectual property, privacy, cybersecurity law, and professional communication skills." },
+    { "_id": 15, "code": "IT1010", "name": "Web Technologies", "program_id": 102, "credits": 3, "semester": 1, "prerequisites": [], "description": "HTML5, CSS3, JavaScript, responsive design, and introduction to front-end frameworks." },
+    { "_id": 16, "code": "IT1020", "name": "Introduction to Programming", "program_id": 102, "credits": 3, "semester": 1, "prerequisites": [], "description": "Fundamentals of programming using Python: variables, control structures, functions, and basic data structures." },
+    { "_id": 17, "code": "IT2010", "name": "Mobile Application Development", "program_id": 102, "credits": 3, "semester": 2, "prerequisites": ["IT1020"], "description": "Cross-platform mobile development using Flutter/Dart, UI design, state management, and API integration." },
+    { "_id": 18, "code": "IT2020", "name": "Cloud Computing", "program_id": 102, "credits": 3, "semester": 2, "prerequisites": ["IT1010"], "description": "Cloud service models (IaaS, PaaS, SaaS), AWS/GCP fundamentals, serverless computing, and containerization." },
+    { "_id": 19, "code": "IT3010", "name": "Cyber Security", "program_id": 102, "credits": 3, "semester": 3, "prerequisites": ["IT2020"], "description": "Network security, cryptography, ethical hacking, incident response, and security compliance frameworks." },
+    { "_id": 20, "code": "DS1010", "name": "Statistics for Data Science", "program_id": 103, "credits": 4, "semester": 1, "prerequisites": [], "description": "Descriptive and inferential statistics, hypothesis testing, probability distributions, and Bayesian inference." },
+    { "_id": 21, "code": "DS1020", "name": "Python for Data Science", "program_id": 103, "credits": 4, "semester": 1, "prerequisites": [], "description": "Python for data analysis: NumPy, Pandas, Matplotlib, data wrangling, and exploratory data analysis." },
+    { "_id": 22, "code": "DS2010", "name": "Data Visualization", "program_id": 103, "credits": 4, "semester": 2, "prerequisites": ["DS1020"], "description": "Principles of data visualization, Tableau, Power BI, interactive dashboards, and storytelling with data." },
+    { "_id": 23, "code": "DS2020", "name": "Big Data Analytics", "program_id": 103, "credits": 4, "semester": 2, "prerequisites": ["DS1010"], "description": "Distributed computing, Hadoop, Spark, MapReduce, stream processing, and large-scale data management." },
+    { "_id": 24, "code": "MGT101", "name": "Principles of Management", "program_id": 104, "credits": 3, "semester": 1, "prerequisites": [], "description": "Management functions, organizational behavior, leadership theories, decision-making, and strategic planning." },
+    { "_id": 25, "code": "MGT102", "name": "Financial Accounting", "program_id": 104, "credits": 3, "semester": 1, "prerequisites": [], "description": "Financial statements, accounting principles, double-entry bookkeeping, and basic financial analysis." },
+    { "_id": 26, "code": "MGT201", "name": "Marketing Management", "program_id": 104, "credits": 3, "semester": 2, "prerequisites": ["MGT101"], "description": "Marketing strategies, consumer behavior, brand management, digital marketing, and market research." },
+    { "_id": 27, "code": "MGT202", "name": "Human Resource Management", "program_id": 104, "credits": 3, "semester": 2, "prerequisites": ["MGT101"], "description": "Recruitment, training, performance management, labor law, compensation, and organizational development." },
+    { "_id": 28, "code": "MGT301", "name": "Strategic Management", "program_id": 104, "credits": 3, "semester": 3, "prerequisites": ["MGT201", "MGT202"], "description": "Strategic analysis, competitive strategy, corporate governance, change management, and business policy formulation." }
+  ],
+
+  "students": [
+    { "_id": 1, "reg_no": "HC/IT/2025/001", "name": "Pathum Fernando", "email": "pathum.f@student.horizon.lk", "program_id": 101, "enrollment_year": 2025, "gpa": 3.65, "completed_courses": ["CS1010", "CS1020", "CS1030", "CS1040"] },
+    { "_id": 2, "reg_no": "HC/IT/2025/002", "name": "Kasun Jayawardena", "email": "kasun.j@student.horizon.lk", "program_id": 101, "enrollment_year": 2025, "gpa": 2.80, "completed_courses": ["CS1010", "CS1020", "CS1030", "CS1040"] },
+    { "_id": 3, "reg_no": "HC/IT/2025/003", "name": "Sachini Perera", "email": "sachini.p@student.horizon.lk", "program_id": 101, "enrollment_year": 2025, "gpa": 3.92, "completed_courses": ["CS1010", "CS1020", "CS1030", "CS1040", "CS2010", "CS2020"] },
+    { "_id": 4, "reg_no": "HC/IT/2024/010", "name": "Dinesh Rathnayake", "email": "dinesh.r@student.horizon.lk", "program_id": 101, "enrollment_year": 2024, "gpa": 3.15, "completed_courses": ["CS1010", "CS1020", "CS1030", "CS1040", "CS2010", "CS2020", "CS2030", "CS2040"] },
+    { "_id": 5, "reg_no": "HC/IT/2025/004", "name": "Amaya Wickramasinghe", "email": "amaya.w@student.horizon.lk", "program_id": 102, "enrollment_year": 2025, "gpa": 3.45, "completed_courses": ["IT1010", "IT1020"] },
+    { "_id": 6, "reg_no": "HC/IT/2024/011", "name": "Ruchira Silva", "email": "ruchira.s@student.horizon.lk", "program_id": 102, "enrollment_year": 2024, "gpa": 2.95, "completed_courses": ["IT1010", "IT1020", "IT2010", "IT2020"] },
+    { "_id": 7, "reg_no": "HC/DS/2025/001", "name": "Tharushi Gamage", "email": "tharushi.g@student.horizon.lk", "program_id": 103, "enrollment_year": 2025, "gpa": 3.78, "completed_courses": ["DS1010", "DS1020"] },
+    { "_id": 8, "reg_no": "HC/BM/2025/045", "name": "Nimali De Silva", "email": "nimali.d@student.horizon.lk", "program_id": 104, "enrollment_year": 2025, "gpa": 3.82, "completed_courses": ["MGT101", "MGT102"] },
+    { "_id": 9, "reg_no": "HC/BM/2024/030", "name": "Asanka Perera", "email": "asanka.p@student.horizon.lk", "program_id": 104, "enrollment_year": 2024, "gpa": 2.50, "completed_courses": ["MGT101", "MGT102", "MGT201", "MGT202"] },
+    { "_id": 10, "reg_no": "HC/IT/2023/100", "name": "Kavindi Jayaweera", "email": "kavindi.j@student.horizon.lk", "program_id": 101, "enrollment_year": 2023, "gpa": 3.50, "completed_courses": ["CS1010", "CS1020", "CS1030", "CS1040", "CS2010", "CS2020", "CS2030", "CS2040", "CS3010", "CS3020", "CS3030", "CS3040"] },
+    { "_id": 11, "reg_no": "HC/IT/2023/101", "name": "Saman Bandara", "email": "saman.b@student.horizon.lk", "program_id": 101, "enrollment_year": 2023, "gpa": 2.20, "completed_courses": ["CS1010", "CS1020", "CS1030", "CS1040", "CS2010", "CS2020", "CS2030", "CS2040", "CS3010"] },
+    { "_id": 12, "reg_no": "HC/DS/2024/005", "name": "Harsha Kumara", "email": "harsha.k@student.horizon.lk", "program_id": 103, "enrollment_year": 2024, "gpa": 3.10, "completed_courses": ["DS1010", "DS1020", "DS2010", "DS2020"] },
+    { "_id": 13, "reg_no": "HC/IT/2025/005", "name": "Pavani Wijesinghe", "email": "pavani.w@student.horizon.lk", "program_id": 101, "enrollment_year": 2025, "gpa": 3.30, "completed_courses": ["CS1010", "CS1020", "CS1030", "CS1040"] },
+    { "_id": 14, "reg_no": "HC/BM/2025/046", "name": "Chaminda Rajapaksa", "email": "chaminda.r@student.horizon.lk", "program_id": 104, "enrollment_year": 2025, "gpa": 2.75, "completed_courses": ["MGT101", "MGT102"] },
+    { "_id": 15, "reg_no": "HC/IT/2024/012", "name": "Ishara Madushani", "email": "ishara.m@student.horizon.lk", "program_id": 102, "enrollment_year": 2024, "gpa": 3.60, "completed_courses": ["IT1010", "IT1020", "IT2010", "IT2020"] }
+  ],
+
+  "attendance": [
+    { "_id": 1, "student_id": 1, "course_code": "CS1010", "total_classes": 30, "attended_classes": 27 },
+    { "_id": 2, "student_id": 1, "course_code": "CS1020", "total_classes": 30, "attended_classes": 28 },
+    { "_id": 3, "student_id": 2, "course_code": "CS1010", "total_classes": 30, "attended_classes": 21 },
+    { "_id": 4, "student_id": 2, "course_code": "CS1020", "total_classes": 30, "attended_classes": 19 },
+    { "_id": 5, "student_id": 3, "course_code": "CS1010", "total_classes": 30, "attended_classes": 29 },
+    { "_id": 6, "student_id": 3, "course_code": "CS2010", "total_classes": 28, "attended_classes": 26 },
+    { "_id": 7, "student_id": 4, "course_code": "CS2010", "total_classes": 28, "attended_classes": 22 },
+    { "_id": 8, "student_id": 5, "course_code": "IT1010", "total_classes": 24, "attended_classes": 22 },
+    { "_id": 9, "student_id": 6, "course_code": "IT2020", "total_classes": 24, "attended_classes": 15 },
+    { "_id": 10, "student_id": 7, "course_code": "DS1010", "total_classes": 28, "attended_classes": 27 },
+    { "_id": 11, "student_id": 8, "course_code": "MGT101", "total_classes": 24, "attended_classes": 23 },
+    { "_id": 12, "student_id": 9, "course_code": "MGT201", "total_classes": 24, "attended_classes": 12 },
+    { "_id": 13, "student_id": 10, "course_code": "CS3010", "total_classes": 28, "attended_classes": 26 },
+    { "_id": 14, "student_id": 11, "course_code": "CS3010", "total_classes": 28, "attended_classes": 14 },
+    { "_id": 15, "student_id": 13, "course_code": "CS1010", "total_classes": 30, "attended_classes": 25 }
+  ],
+
+  "fees": [
+    { "_id": 1, "student_id": 1, "fee_type": "Tuition", "amount": 150000.00, "status": "Paid", "due_date": "2026-01-15" },
+    { "_id": 2, "student_id": 2, "fee_type": "Repeat Exam", "amount": 5000.00, "status": "Pending", "due_date": "2026-08-10" },
+    { "_id": 3, "student_id": 2, "fee_type": "ID Replacement", "amount": 1500.00, "status": "Paid", "due_date": "2026-03-01" },
+    { "_id": 4, "student_id": 4, "fee_type": "Tuition", "amount": 150000.00, "status": "Overdue", "due_date": "2026-01-15" },
+    { "_id": 5, "student_id": 6, "fee_type": "Library Fine", "amount": 2500.00, "status": "Pending", "due_date": "2026-06-30" },
+    { "_id": 6, "student_id": 9, "fee_type": "Tuition", "amount": 120000.00, "status": "Overdue", "due_date": "2026-01-15" },
+    { "_id": 7, "student_id": 9, "fee_type": "Repeat Exam", "amount": 4500.00, "status": "Pending", "due_date": "2026-08-10" },
+    { "_id": 8, "student_id": 11, "fee_type": "Tuition", "amount": 150000.00, "status": "Pending", "due_date": "2026-04-15" },
+    { "_id": 9, "student_id": 14, "fee_type": "Transcript", "amount": 2000.00, "status": "Paid", "due_date": "2026-05-01" },
+    { "_id": 10, "student_id": 3, "fee_type": "Tuition", "amount": 150000.00, "status": "Paid", "due_date": "2026-01-15" }
+  ],
+
+  "societies": [
+    { "_id": 1, "name": "Computer Society (CompSoc)", "category": "Academic", "members": [
+      { "student_id": 1, "role": "President" },
+      { "student_id": 2, "role": "Member" },
+      { "student_id": 10, "role": "Vice President" },
+      { "student_id": 13, "role": "Member" }
+    ]},
+    { "_id": 2, "name": "Rotaract Club", "category": "Community Service", "members": [
+      { "student_id": 8, "role": "Secretary" },
+      { "student_id": 5, "role": "Member" },
+      { "student_id": 7, "role": "Member" }
+    ]},
+    { "_id": 3, "name": "Sports Council", "category": "Athletics", "members": [
+      { "student_id": 3, "role": "Treasurer" },
+      { "student_id": 14, "role": "Member" }
+    ]},
+    { "_id": 4, "name": "IEEE Student Branch", "category": "Academic", "members": [
+      { "student_id": 1, "role": "Chair" },
+      { "student_id": 10, "role": "Member" },
+      { "student_id": 15, "role": "Secretary" }
+    ]},
+    { "_id": 5, "name": "Debate Society", "category": "Cultural", "members": [
+      { "student_id": 8, "role": "President" },
+      { "student_id": 13, "role": "Member" }
+    ]}
+  ],
+
+  "disciplinary_records": [
+    { "_id": 1, "student_id": 2, "violation": "Low Attendance & Unexcused Absence", "action": "Official Warning Letter Issued", "status": "Resolved", "date": "2026-05-12" },
+    { "_id": 2, "student_id": 9, "violation": "Failure to Pay Tuition Fees", "action": "Registration Suspended", "status": "Under Review", "date": "2026-06-01" },
+    { "_id": 3, "student_id": 11, "violation": "Academic Dishonesty - Plagiarism", "action": "Grade Reduction for Assignment", "status": "Resolved", "date": "2026-03-20" },
+    { "_id": 4, "student_id": 6, "violation": "Low Attendance & Unexcused Absence", "action": "Official Warning Letter Issued", "status": "Under Review", "date": "2026-07-01" }
+  ],
+
+  "rules": [
+    {
+      "_id": 1,
+      "rule_id": "ATT-001",
+      "category": "Attendance",
+      "title": "Minimum Attendance Requirement",
+      "content": "Students must maintain a minimum of 80% attendance in each module to be eligible to sit the end-of-semester examination. Students falling below 80% attendance must submit a medical certificate or valid justification within 7 days. The Academic Review Committee will evaluate exceptional cases on a case-by-case basis."
+    },
+    {
+      "_id": 2,
+      "rule_id": "REG-001",
+      "category": "Registration",
+      "title": "Course Registration Policy",
+      "content": "Students must register for courses at the beginning of each semester within the specified registration period. Late registration incurs a penalty fee of LKR 2,500. Students with outstanding fees from previous semesters will not be permitted to register for new courses."
+    },
+    {
+      "_id": 3,
+      "rule_id": "CRD-001",
+      "category": "Credits",
+      "title": "Maximum Credit Limit Per Semester",
+      "content": "Students may enroll in a maximum of 20 credits per semester. Students with a GPA of 3.5 or above may request permission to enroll in up to 22 credits. Part-time students may enroll in a maximum of 12 credits per semester."
+    },
+    {
+      "_id": 4,
+      "rule_id": "PRE-001",
+      "category": "Prerequisites",
+      "title": "Prerequisite Requirements",
+      "content": "Students must pass all prerequisite modules before enrolling in any advanced module. A grade of C or higher is required in prerequisite modules. Prerequisites cannot be waived except by the Dean's approval based on demonstrated equivalent knowledge."
+    },
+    {
+      "_id": 5,
+      "rule_id": "FEE-001",
+      "category": "Fees",
+      "title": "Fee Payment Deadlines",
+      "content": "Tuition fees must be paid within 30 days of the invoice date. A late payment penalty of 2% per month applies to overdue balances. Students with overdue fees exceeding 90 days will have their registration suspended and will not receive transcripts or examination results."
+    },
+    {
+      "_id": 6,
+      "rule_id": "EXM-001",
+      "category": "Examinations",
+      "title": "Examination Eligibility",
+      "content": "To be eligible for end-of-semester examinations, students must: (1) maintain at least 80% attendance, (2) have no outstanding fees, (3) have submitted all continuous assessment components, and (4) have no active disciplinary suspension."
+    },
+    {
+      "_id": 7,
+      "rule_id": "GRD-001",
+      "category": "Grading",
+      "title": "Grade Point Average Requirements",
+      "content": "Students must maintain a minimum cumulative GPA of 2.00 to remain in good academic standing. Students with a GPA below 2.00 will be placed on academic probation. Students on probation for two consecutive semesters may face suspension. A GPA of 3.5 or above qualifies for the Dean's List."
+    },
+    {
+      "_id": 8,
+      "rule_id": "GRD-002",
+      "category": "Graduation",
+      "title": "Graduation Requirements",
+      "content": "To graduate, students must: (1) complete all required credits for their program, (2) achieve a minimum cumulative GPA of 2.00, (3) complete the Final Year Project with a minimum grade of C, (4) clear all outstanding fees, (5) have no active disciplinary sanctions, and (6) fulfill the minimum residency requirement of 3 years for a 4-year program."
+    },
+    {
+      "_id": 9,
+      "rule_id": "RPT-001",
+      "category": "Repeat",
+      "title": "Module Repeat Policy",
+      "content": "Students who fail a module (grade below C) must repeat the module. A repeat exam fee of LKR 5,000 per module applies. Students may repeat a maximum of 2 modules per semester. If a student fails the same module twice, an Academic Review Committee hearing is required."
+    },
+    {
+      "_id": 10,
+      "rule_id": "TRF-001",
+      "category": "Transfer",
+      "title": "Credit Transfer Policy",
+      "content": "Students may transfer up to 30% of total program credits from recognized institutions. Transfer credits must have a minimum grade equivalent to C. Requests are evaluated by the Academic Review Committee and must be submitted within the first semester of enrollment."
+    },
+    {
+      "_id": 11,
+      "rule_id": "DSC-001",
+      "category": "Discipline",
+      "title": "Code of Conduct",
+      "content": "Students must adhere to the Horizon Campus Code of Conduct. Violations including plagiarism, cheating, harassment, vandalism, and unauthorized access to systems are subject to disciplinary action. Penalties range from written warnings to expulsion depending on severity."
+    },
+    {
+      "_id": 12,
+      "rule_id": "SOC-001",
+      "category": "Societies",
+      "title": "Student Society Membership",
+      "content": "Students may join multiple societies. Society membership is free for the first two societies, with a nominal fee of LKR 500 per additional society per academic year. Executive roles require a minimum GPA of 2.5 and good disciplinary standing."
+    },
+    {
+      "_id": 13,
+      "rule_id": "LIB-001",
+      "category": "Library",
+      "title": "Library Borrowing Policy",
+      "content": "Students may borrow up to 4 books for 14 days. Late returns incur a fine of LKR 100 per day per book. Reference materials and reserved texts cannot be borrowed overnight. Students with outstanding library fines cannot borrow additional books."
+    },
+    {
+      "_id": 14,
+      "rule_id": "REG-002",
+      "category": "Registration",
+      "title": "Semester Registration Procedure",
+      "content": "Students must complete online registration through the student portal before the start of each semester. Registration involves: (1) course selection within credit limits, (2) fee payment or payment plan confirmation, (3) verification of prerequisite completion, and (4) advisor approval."
+    },
+    {
+      "_id": 15,
+      "rule_id": "ACA-001",
+      "category": "Academic",
+      "title": "Academic Integrity Policy",
+      "content": "All submitted work must be the student's own. Plagiarism, contract cheating, and unauthorized collaboration are prohibited. First offenses result in a zero grade for the assessment. Second offenses result in suspension. All cases are recorded in the student's disciplinary record."
+    },
+    {
+      "_id": 16,
+      "rule_id": "APL-001",
+      "category": "Appeals",
+      "title": "Grade Appeal Process",
+      "content": "Students may appeal a grade within 14 days of results publication. Appeals must be submitted in writing to the Head of Department with supporting evidence. The department will respond within 21 days. If unresolved, appeals progress to the Faculty Academic Review Committee."
+    }
+  ],
+
+  "handbook_chunks": [
+    {
+      "_id": 1,
+      "source": "Academic Handbook - Introduction",
+      "text": "Welcome to Horizon Campus. This academic handbook provides essential information about academic regulations, policies, and procedures governing all undergraduate programs. All students are responsible for familiarizing themselves with the contents of this handbook. The handbook is updated annually and the latest version applies to all enrolled students regardless of their year of entry."
+    },
+    {
+      "_id": 2,
+      "source": "Academic Handbook - Academic Year Structure",
+      "text": "The academic year at Horizon Campus consists of two semesters. The First Semester runs from January to April, and the Second Semester runs from July to October. Each semester is followed by an examination period. There is also an optional inter-semester break in June. The academic calendar is published at least 6 months in advance on the university portal."
+    },
+    {
+      "_id": 3,
+      "source": "Academic Handbook - Programme Structure",
+      "text": "Each undergraduate program is structured around a set of core modules, elective modules, and a final-year project. Core modules are mandatory for all students in the program. Elective modules allow students to specialize in areas of interest. The final-year project is a capstone experience that integrates learning across the program. Students must complete all core modules and the required number of elective credits to qualify for graduation."
+    },
+    {
+      "_id": 4,
+      "source": "Academic Handbook - Credit System",
+      "text": "Horizon Campus uses a credit-based system where 1 credit represents 15 hours of student learning time including lectures, tutorials, practical sessions, and independent study. A typical 4-credit module involves 60 total learning hours. Full-time students normally take 15-20 credits per semester. Part-time students may take up to 12 credits."
+    },
+    {
+      "_id": 5,
+      "source": "Academic Handbook - Grading Scale",
+      "text": "Grades are awarded on a letter-grade scale: A+ (90-100, 4.0), A (85-89, 4.0), A- (80-84, 3.7), B+ (75-79, 3.3), B (70-74, 3.0), B- (65-69, 2.7), C+ (60-64, 2.3), C (55-59, 2.0), C- (50-54, 1.7), D+ (45-49, 1.3), D (40-44, 1.0), F (below 40, 0.0). A grade of C or higher is considered a pass for prerequisite purposes."
+    },
+    {
+      "_id": 6,
+      "source": "Academic Handbook - Continuous Assessment",
+      "text": "Continuous assessment contributes 40-60% of the final grade depending on the module. Assessment components may include assignments, quizzes, presentations, laboratory work, and mid-semester tests. The exact weighting for each module is specified in the module syllabus provided at the start of the semester. All continuous assessment must be submitted by the specified deadlines."
+    },
+    {
+      "_id": 7,
+      "source": "Academic Handbook - Examinations",
+      "text": "End-of-semester examinations are held in May and November. Examination timetables are published at least 4 weeks before the examination period. Students must present their student ID card at each examination. Use of unauthorized materials or electronic devices during examinations constitutes academic dishonesty. Students who are ill on the examination day must submit a medical certificate within 48 hours."
+    },
+    {
+      "_id": 8,
+      "source": "Academic Handbook - Examination Results",
+      "text": "Examination results are published within 6-8 weeks after the examination period. Results are released through the student portal. Students who fail a module may sit a repeat examination at the next available sitting. The higher of the original and repeat grades is recorded. Repeat examination results are capped at a grade of C."
+    },
+    {
+      "_id": 9,
+      "source": "Academic Handbook - Academic Probation",
+      "text": "Students whose cumulative GPA falls below 2.00 at the end of any semester will be placed on academic probation. Probationary students are limited to a maximum of 15 credits per semester and must meet with their academic advisor bi-weekly. Failure to raise the GPA above 2.00 within two consecutive semesters may result in suspension."
+    },
+    {
+      "_id": 10,
+      "source": "Academic Handbook - Withdrawal and Leave of Absence",
+      "text": "Students may withdraw from a module within the first two weeks of the semester without academic penalty. A leave of absence may be granted for medical, personal, or professional reasons for a maximum of one academic year. Students on leave must reapply for admission to resume studies. Tuition fees are refunded according to the fee refund schedule."
+    },
+    {
+      "_id": 11,
+      "source": "Academic Handbook - Student Support Services",
+      "text": "Horizon Campus provides academic advising, counseling services, career guidance, and learning support to all students. The Academic Advising Office helps students with course selection, degree planning, and academic concerns. The Counseling Center offers free confidential counseling. The Career Services Office assists with internships, job placements, and career development workshops."
+    },
+    {
+      "_id": 12,
+      "source": "Academic Handbook - IT Facilities and Computer Labs",
+      "text": "The Faculty of Information Technology provides 24-hour computer lab access to IT students. Labs are equipped with Windows and Linux workstations, and software including IDEs, database systems, and design tools. Printing services are available at LKR 10 per page. Network storage of 5GB is provided to each student. All users must adhere to the Acceptable Use Policy."
+    },
+    {
+      "_id": 13,
+      "source": "Academic Handbook - Library Services",
+      "text": "The Horizon Campus Library houses over 50,000 volumes, subscribes to 200+ journals, and provides access to major academic databases including IEEE Xplore, ACM Digital Library, and SpringerLink. Students may borrow up to 4 books for 14 days. The library also offers study spaces, group discussion rooms, and a quiet study zone. Online access to e-resources is available 24/7."
+    },
+    {
+      "_id": 14,
+      "source": "Faculty of IT - Programme Overview",
+      "text": "The Faculty of Information Technology offers three undergraduate programs: BSc (Hons) in Computer Science, BSc (Hons) in Information Technology, and BSc (Hons) in Data Science. All programs are 4 years and 120 credits. The curriculum is designed to meet international standards and incorporates both theoretical foundations and practical skills. Industry partnerships provide internship and project opportunities."
+    },
+    {
+      "_id": 15,
+      "source": "Faculty of IT - Computer Science Programme",
+      "text": "The BSc (Hons) in Computer Science programme focuses on the theoretical foundations of computing, algorithms, programming, and software development. Students study data structures, operating systems, computer networks, machine learning, and artificial intelligence. The programme prepares graduates for careers in software engineering, research, and advanced computing roles."
+    },
+    {
+      "_id": 16,
+      "source": "Faculty of IT - Information Technology Programme",
+      "text": "The BSc (Hons) in Information Technology programme emphasizes the application of technology to solve organizational problems. Students learn web technologies, mobile development, cloud computing, cybersecurity, and IT project management. The programme prepares graduates for roles as IT consultants, system analysts, network administrators, and cybersecurity specialists."
+    },
+    {
+      "_id": 17,
+      "source": "Faculty of IT - Data Science Programme",
+      "text": "The BSc (Hons) in Data Science programme combines statistics, computer science, and domain knowledge to extract insights from data. Students study statistical methods, programming for data science, machine learning, big data analytics, and data visualization. Graduates are prepared for careers as data scientists, data analysts, business intelligence specialists, and data engineers."
+    },
+    {
+      "_id": 18,
+      "source": "Faculty of Management - BBA Programme",
+      "text": "The Bachelor of Business Administration programme is a 3-year, 90-credit programme covering management principles, financial accounting, marketing, human resources, and strategic management. The programme emphasizes practical business skills, case-based learning, and industry exposure through internships in the final year."
+    },
+    {
+      "_id": 19,
+      "source": "Student Affairs - Housing and Accommodation",
+      "text": "Horizon Campus provides on-campus hostel accommodation for outstation students. Rooms are allocated on a first-come, first-served basis. Hostel fees include utilities and Wi-Fi. Students must follow hostel rules including curfew hours and visitor policies. Accommodation applications must be submitted at least one month before the start of each academic year."
+    },
+    {
+      "_id": 20,
+      "source": "Student Affairs - Health Services",
+      "text": "The campus health center provides basic medical services, first aid, and health education. A resident nurse is available during working hours. Emergency cases are referred to the nearest hospital. All students are required to have valid health insurance coverage and submit medical clearance at enrollment."
+    },
+    {
+      "_id": 21,
+      "source": "Student Affairs - Sports and Recreation",
+      "text": "Horizon Campus has facilities for cricket, football, volleyball, badminton, table tennis, and athletics. Students are encouraged to participate in inter-faculty and inter-university sports competitions. The Sports Council organizes annual sports events. Sports facilities can be booked through the Student Affairs Office."
+    },
+    {
+      "_id": 22,
+      "source": "Student Affairs - Scholarships and Financial Aid",
+      "text": "Merit-based scholarships are awarded to students maintaining a GPA of 3.7 or above. Need-based financial aid is available for eligible students. Applications for scholarships are evaluated by the Financial Aid Committee. Scholarships cover partial or full tuition. Recipients must maintain a minimum GPA of 3.3 to retain the scholarship."
+    },
+    {
+      "_id": 23,
+      "source": "Student Affairs - Student Societies Guidelines",
+      "text": "Student societies must be registered with the Student Affairs Office. Each society requires a faculty advisor and a minimum of 10 members. Societies may organize events, workshops, and outreach activities with prior approval. Annual reports and financial statements must be submitted to the Student Affairs Office."
+    },
+    {
+      "_id": 24,
+      "source": "Technology Policy - Acceptable Use Policy",
+      "text": "University computing resources must be used for academic purposes only. Prohibited activities include unauthorized access, distribution of copyrighted materials, harassment, and commercial activities. Network usage is monitored. Violations result in disciplinary action including possible suspension of network access privileges."
+    },
+    {
+      "_id": 25,
+      "source": "Technology Policy - Data Protection and Privacy",
+      "text": "Horizon Campus complies with data protection regulations. Student personal data is collected and processed for academic and administrative purposes only. Students have the right to access their personal data held by the university. Data sharing with third parties requires student consent except where required by law."
+    },
+    {
+      "_id": 26,
+      "source": "International Students - Admissions",
+      "text": "International students must apply through the International Admissions Office. Required documents include academic transcripts, English proficiency test scores (IELTS 6.0 or equivalent), passport copy, and financial guarantee. International student tuition fees are 1.5 times the local fee rate."
+    },
+    {
+      "_id": 27,
+      "source": "International Students - Visa and Immigration",
+      "text": "International students must obtain a student visa before arriving in Sri Lanka. The International Student Office assists with the visa application process. Students must maintain full-time enrollment to keep their visa valid. Any change in program status must be reported to the immigration authorities."
+    },
+    {
+      "_id": 28,
+      "source": "Career Services - Internship Programme",
+      "text": "All students in the Faculty of IT are required to complete a 3-month industrial internship during the inter-semester break between Year 3 and Year 4. The Career Services Office assists with internship placement. Internships must be in a relevant field and approved by the faculty. A internship report is submitted and evaluated for academic credit."
+    },
+    {
+      "_id": 29,
+      "source": "Research - Undergraduate Research Opportunities",
+      "text": "Undergraduate students with a GPA of 3.5 or above may apply for the Undergraduate Research Assistantship Programme. Selected students work with faculty members on research projects. The programme runs during the inter-semester break and provides a stipend of LKR 25,000. Research outputs may be submitted to conferences."
+    },
+    {
+      "_id": 30,
+      "source": "General - Campus Facilities",
+      "text": "Horizon Campus facilities include lecture halls, computer laboratories, science laboratories, library, cafeteria, sports facilities, and hostel accommodation. The campus is Wi-Fi enabled. The cafeteria offers meals at subsidized rates. Parking is available for students with valid permits. Disabled access is provided in all buildings."
+    }
+  ]
+}
