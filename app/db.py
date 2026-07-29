@@ -1,4 +1,6 @@
-from pymongo import MongoClient
+import socket
+from urllib.parse import urlparse
+from pymongo import MongoClient, errors
 from .config import MONGODB_ATLAS_URI, MONGODB_DB_NAME
 
 _client = None
@@ -8,13 +10,64 @@ _db = None
 def get_client():
     global _client
     if _client is None:
-        _client = MongoClient(MONGODB_ATLAS_URI)
+        _client = MongoClient(
+            MONGODB_ATLAS_URI,
+            serverSelectionTimeoutMS=15000,
+            connectTimeoutMS=15000,
+            retryWrites=True,
+        )
     return _client
+
+
+def ping():
+    try:
+        get_client().admin.command("ping")
+        return True, None
+    except errors.ServerSelectionTimeoutError:
+        return False, "MongoDB Atlas connection timeout. Check IP whitelist in Atlas → Network Access → add 0.0.0.0/0"
+    except errors.OperationFailure:
+        return False, "MongoDB authentication failed: check your connection string"
+    except Exception as e:
+        return False, f"MongoDB connection error: {e}"
+
+
+def test_connection():
+    results = []
+
+    pass_uri = MONGODB_ATLAS_URI
+    if not pass_uri:
+        results.append({"label": "MONGODB_ATLAS_URI", "status": "error", "detail": "Not set in env or Streamlit secrets"})
+        return results
+    masked = pass_uri[:25] + "..." + pass_uri[-10:] if len(pass_uri) > 40 else "set"
+    results.append({"label": "MONGODB_ATLAS_URI", "status": "ok", "detail": masked})
+
+    results.append({"label": "MONGODB_DB_NAME", "status": "ok", "detail": MONGODB_DB_NAME})
+
+    try:
+        parsed = urlparse(pass_uri.replace("mongodb+srv://", "mongodb://"))
+        host = parsed.hostname
+        if host:
+            addr = socket.getaddrinfo(host, parsed.port or 27017)
+            results.append({"label": f"DNS resolution ({host})", "status": "ok", "detail": f"Resolved to {addr[0][4][0]}"})
+    except Exception as e:
+        results.append({"label": "DNS resolution", "status": "error", "detail": str(e)})
+        return results
+
+    ok, err = ping()
+    if ok:
+        results.append({"label": "MongoDB ping", "status": "ok", "detail": "Connected successfully"})
+    else:
+        results.append({"label": "MongoDB ping", "status": "error", "detail": err})
+
+    return results
 
 
 def get_db():
     global _db
     if _db is None:
+        ok, err = ping()
+        if not ok:
+            raise ConnectionError(err)
         _db = get_client()[MONGODB_DB_NAME]
     return _db
 

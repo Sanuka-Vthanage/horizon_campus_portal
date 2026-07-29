@@ -1,6 +1,11 @@
+import os
 import streamlit as st
+
+for key in st.secrets:
+    os.environ[key] = st.secrets[key]
+
 from app.agents import build_agent_graph, AgentState
-from app.db import get_client
+from app.db import ping, test_connection
 
 st.set_page_config(
     page_title="Horizon Campus Academic Advisor",
@@ -10,6 +15,20 @@ st.set_page_config(
 
 st.title("Horizon Campus — Academic Advisor Agent")
 st.markdown("Ask questions about courses, degree planning, policies, or anything about campus life.")
+
+ok, err = ping()
+if not ok:
+    st.error(f"Database connection failed")
+    with st.expander("Click for diagnostics and fixes"):
+        diag = test_connection()
+        for entry in diag:
+            if entry["status"] == "ok":
+                st.success(f"  {entry['label']}")
+            elif entry["status"] == "error":
+                st.error(f"  {entry['label']}: {entry.get('detail', '')}")
+            else:
+                st.info(f"  {entry['label']}: {entry.get('detail', '')}")
+    st.stop()
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
@@ -47,6 +66,18 @@ with st.sidebar:
     st.caption("Optional: list courses you've already passed for degree planning.")
 
     st.divider()
+    with st.expander("Debug: Connection Status"):
+        if st.button("Run Diagnostics"):
+            diag = test_connection()
+            for entry in diag:
+                if entry["status"] == "ok":
+                    st.success(f"  {entry['label']}")
+                elif entry["status"] == "error":
+                    st.error(f"  {entry['label']}: {entry.get('detail', '')}")
+                else:
+                    st.info(f"  {entry['label']}: {entry.get('detail', '')}")
+
+    st.divider()
     st.header("About")
     st.markdown("""
     This agent uses:
@@ -77,7 +108,13 @@ if prompt:
             if completed_input.strip():
                 completed_list = [c.strip().upper() for c in completed_input.split(",") if c.strip()]
 
-            result = run_agent(prompt, completed_list)
+            try:
+                result = run_agent(prompt, completed_list)
+            except Exception as e:
+                status.update(label="Error", state="error", expanded=True)
+                st.error(f"An error occurred: {e}")
+                st.session_state.messages.append({"role": "assistant", "content": f"Sorry, an error occurred: {e}"})
+                st.stop()
 
             if result["intent"] == "faq":
                 st.write("Intent: FAQ → Direct answer")
