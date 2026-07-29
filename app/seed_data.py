@@ -1,9 +1,12 @@
 import json
 import os
+from dotenv import load_dotenv
 from pymongo import MongoClient
 from pymongo.errors import ConnectionFailure
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_mongodb import MongoDBAtlasVectorSearch
+
+load_dotenv()
 
 DB_URI = os.getenv("MONGODB_ATLAS_URI", "")
 DB_NAME = os.getenv("MONGODB_DB_NAME", "horizon_campus")
