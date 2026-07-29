@@ -15,7 +15,9 @@ def get_groq_llm(model="llama-3.3-70b-versatile"):
     return ChatGroq(
         model=model,
         temperature=0.2,
-        groq_api_key=GROQ_API_KEY
+        groq_api_key=GROQ_API_KEY,
+        timeout=30,
+        max_retries=1
     )
 
 
@@ -23,7 +25,9 @@ def get_fast_groq_llm(model="llama-3.1-8b-instant"):
     return ChatGroq(
         model=model,
         temperature=0.1,
-        groq_api_key=GROQ_API_KEY
+        groq_api_key=GROQ_API_KEY,
+        timeout=15,
+        max_retries=1
     )
 
 
@@ -32,5 +36,7 @@ def get_openrouter_llm(model="deepseek/deepseek-r1-distill-llama-70b"):
         model=model,
         temperature=0.2,
         api_key=OPENROUTER_API_KEY,
-        base_url="https://openrouter.ai/api/v1"
+        base_url="https://openrouter.ai/api/v1",
+        timeout=30,
+        max_retries=1
     )
