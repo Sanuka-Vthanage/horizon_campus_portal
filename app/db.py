@@ -1,4 +1,4 @@
-from pymongo import MongoClient
+from pymongo import MongoClient, errors
 from .config import MONGODB_ATLAS_URI, MONGODB_DB_NAME
 
 _client = None
@@ -8,13 +8,32 @@ _db = None
 def get_client():
     global _client
     if _client is None:
-        _client = MongoClient(MONGODB_ATLAS_URI)
+        _client = MongoClient(
+            MONGODB_ATLAS_URI,
+            serverSelectionTimeoutMS=5000,
+            connectTimeoutMS=5000,
+        )
     return _client
+
+
+def ping():
+    try:
+        get_client().admin.command("ping")
+        return True, None
+    except errors.ServerSelectionTimeoutError as e:
+        return False, "MongoDB Atlas connection timeout. Check IP whitelist in Atlas → Network Access → add 0.0.0.0/0"
+    except errors.OperationFailure as e:
+        return False, f"MongoDB authentication failed: check your connection string"
+    except Exception as e:
+        return False, f"MongoDB connection error: {e}"
 
 
 def get_db():
     global _db
     if _db is None:
+        ok, err = ping()
+        if not ok:
+            raise ConnectionError(err)
         _db = get_client()[MONGODB_DB_NAME]
     return _db
 

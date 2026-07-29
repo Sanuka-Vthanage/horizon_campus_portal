@@ -1,6 +1,6 @@
 import streamlit as st
 from app.agents import build_agent_graph, AgentState
-from app.db import get_client
+from app.db import ping
 
 st.set_page_config(
     page_title="Horizon Campus Academic Advisor",
@@ -10,6 +10,12 @@ st.set_page_config(
 
 st.title("Horizon Campus — Academic Advisor Agent")
 st.markdown("Ask questions about courses, degree planning, policies, or anything about campus life.")
+
+ok, err = ping()
+if not ok:
+    st.error(f"Database connection failed: {err}")
+    st.info("Go to [MongoDB Atlas](https://cloud.mongodb.com) → Network Access → add **0.0.0.0/0** to the IP whitelist, then restart this app.")
+    st.stop()
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
@@ -77,7 +83,13 @@ if prompt:
             if completed_input.strip():
                 completed_list = [c.strip().upper() for c in completed_input.split(",") if c.strip()]
 
-            result = run_agent(prompt, completed_list)
+            try:
+                result = run_agent(prompt, completed_list)
+            except Exception as e:
+                status.update(label="Error", state="error", expanded=True)
+                st.error(f"An error occurred: {e}")
+                st.session_state.messages.append({"role": "assistant", "content": f"Sorry, an error occurred: {e}"})
+                st.stop()
 
             if result["intent"] == "faq":
                 st.write("Intent: FAQ → Direct answer")

@@ -46,8 +46,11 @@ def get_rules_vector_store():
 
 
 def query_similar(query, k=4):
-    handbook_results = get_handbook_vector_store().similarity_search(query, k=k)
-    rules_results = get_rules_vector_store().similarity_search(query, k=k)
+    try:
+        handbook_results = get_handbook_vector_store().similarity_search(query, k=k)
+        rules_results = get_rules_vector_store().similarity_search(query, k=k)
+    except Exception as e:
+        raise ConnectionError(f"Vector search failed: {e}. Ensure Atlas Search indexes are active.")
     combined = handbook_results + rules_results
     seen = set()
     unique = []
