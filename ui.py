@@ -1,6 +1,11 @@
+import os
 import streamlit as st
+
+for key in st.secrets:
+    os.environ[key] = st.secrets[key]
+
 from app.agents import build_agent_graph, AgentState
-from app.db import ping
+from app.db import ping, test_connection
 
 st.set_page_config(
     page_title="Horizon Campus Academic Advisor",
@@ -13,8 +18,16 @@ st.markdown("Ask questions about courses, degree planning, policies, or anything
 
 ok, err = ping()
 if not ok:
-    st.error(f"Database connection failed: {err}")
-    st.info("Go to [MongoDB Atlas](https://cloud.mongodb.com) → Network Access → add **0.0.0.0/0** to the IP whitelist, then restart this app.")
+    st.error(f"Database connection failed")
+    with st.expander("Click for diagnostics and fixes"):
+        diag = test_connection()
+        for entry in diag:
+            if entry["status"] == "ok":
+                st.success(f"  {entry['label']}")
+            elif entry["status"] == "error":
+                st.error(f"  {entry['label']}: {entry.get('detail', '')}")
+            else:
+                st.info(f"  {entry['label']}: {entry.get('detail', '')}")
     st.stop()
 
 if "messages" not in st.session_state:
@@ -51,6 +64,18 @@ with st.sidebar:
         placeholder="e.g. CS1010, CS1020"
     )
     st.caption("Optional: list courses you've already passed for degree planning.")
+
+    st.divider()
+    with st.expander("Debug: Connection Status"):
+        if st.button("Run Diagnostics"):
+            diag = test_connection()
+            for entry in diag:
+                if entry["status"] == "ok":
+                    st.success(f"  {entry['label']}")
+                elif entry["status"] == "error":
+                    st.error(f"  {entry['label']}: {entry.get('detail', '')}")
+                else:
+                    st.info(f"  {entry['label']}: {entry.get('detail', '')}")
 
     st.divider()
     st.header("About")
