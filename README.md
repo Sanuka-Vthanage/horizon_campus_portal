@@ -179,7 +179,7 @@ streamlit run ui.py
 
 ## Live Demo
 
-[Streamlit Community Cloud URL — paste here after deployment]
+https://horizoncampusapp-wjhcuiazrpk6d2xvdpzmuk.streamlit.app/
 
 ---
 
